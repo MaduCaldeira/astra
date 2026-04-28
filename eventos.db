@@ -1,0 +1,12 @@
+import sqlite3
+conn = sqlite3.connect("eventos.db")
+cursor= conn.cursor()
+
+nome= input("Nome:")
+tipo= input("Tipo:")
+data= input("data:")
+descricão=input("descricão:")
+ 
+
+
+cursor.execute("INSERT INTO tabela (colunas) VALUES (?, ?, ?,?)", (valores))

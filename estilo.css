@@ -1,0 +1,48 @@
+/* Remove margens padrão */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* TOPO COM IMAGEM */
+.topo {
+    height: 300px;
+
+    /* imagem de fundo */
+    background-image: url("https://tse2.mm.bing.net/th/id/OIP.ZF06MSYqIP3ZFu90kJWhKgHaE7?pid=Api&P=0&h=180");
+
+    /* faz a imagem ocupar tudo */
+    background-size: cover;
+    background-position: center;
+
+    /* centraliza o texto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* efeito de escurecimento (transparência) */
+    position: relative;
+}
+
+/* camada escura transparente */
+.topo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* ajuste a transparência aqui */
+}
+
+/* título por cima */
+.topo h1 {
+    color: white;
+    font-size: 50px;
+    z-index: 1; /* fica acima da camada escura */
+}
+.topo {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
