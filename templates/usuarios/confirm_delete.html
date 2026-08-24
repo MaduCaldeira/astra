@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Confirmar remoção</h2>
+<p>Deseja remover {{ usuario.nome }} ({{ usuario.cpf }})?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Confirmar</button>
+  <a href="{% url 'usuarios:detail' usuario.cpf %}">Cancelar</a>
+</form>
+{% endblock %}

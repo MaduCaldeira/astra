@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico - ASTRA</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(ellipse at top, rgba(14, 116, 144, 0.28), transparent 35%),
+                linear-gradient(180deg, #020817 0%, #0f172a 100%);
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .historico-page {
+            min-height: 100vh;
+            padding: 40px 20px 80px;
+        }
+
+        .page-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            font-size: clamp(2.1rem, 4vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #7dd3fc, #0ea5e9, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            border-color: rgba(125, 211, 252, 0.5);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.85));
+            border: 1px solid rgba(125, 211, 252, 0.2);
+            border-radius: 28px;
+            padding: 32px 28px;
+            box-shadow: 0 25px 50px rgba(2, 6, 23, 0.35);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            color: #f8fafc;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 720px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .historico-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .historico-card {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(17, 24, 39, 0.92));
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
+        }
+
+        .historico-card img {
+            display: block;
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #020617;
+        }
+
+        .historico-content {
+            padding: 20px 20px 22px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #67e8f9;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .historico-content h3 {
+            margin: 0 0 12px;
+            color: #f8fafc;
+            font-size: 1.3rem;
+        }
+
+        .historico-content p {
+            margin: 0 0 16px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #7dd3fc;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="historico-page">
+        <div class="page-shell">
+            <div class="topbar">
+                <div class="brand">ASTRA</div>
+                <div class="nav-links">
+                    <a href="{% url 'astra' %}">Início</a>
+                    <a href="{% url 'blog' %}">Blog</a>
+                    <a href="{% url 'logout' %}">Sair</a>
+                </div>
+            </div>
+
+            <section class="hero">
+                <h1>Histórico de observações</h1>
+                <p>Consulte os registros astronômicos mais relevantes e acompanhe o histórico dos principais eventos visíveis no céu, em um ambiente pensado para facilitar a consulta e a navegação.</p>
+            </section>
+
+            <section class="historico-grid">
+                {% for registro in registros %}
+                <article class="historico-card">
+                    <img src="{% static registro.imagem %}" alt="{{ registro.titulo }}">
+                    <div class="historico-content">
+                        <span class="tag">{{ registro.categoria }}</span>
+                        <h3>{{ registro.titulo }}</h3>
+                        <p>{{ registro.descricao }}</p>
+                        <div class="meta">
+                            <span>{{ registro.data }}</span>
+                            <span>{{ registro.detalhe }}</span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </section>
+        </div>
+    </div>
+</body>
+</html>

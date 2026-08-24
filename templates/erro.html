@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erro {{ codigo }} - ASTRA</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container-error">
+        <div class="error-box">
+            <h1 class="error-code">{{ codigo }}</h1>
+            <p class="error-message">{{ mensagem }}</p>
+            <a href="{% url 'login' %}" class="btn-primary">Voltar à página inicial</a>
+        </div>
+    </div>
+</body>
+</html>

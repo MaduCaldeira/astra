@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>ASTRA - Blog de Astronomia</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0f1a;
+    color: white;
+}
+
+/* TOPO */
+.topo {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(90deg, #020024, #090979, #00d4ff);
+}
+
+.topo h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+/* PESQUISA */
+.pesquisa {
+    text-align: center;
+    margin: 20px;
+}
+
+.pesquisa input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 20px;
+    border: none;
+}
+
+/* GRID DE EVENTOS */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* CARD */
+.evento {
+    background: #111827;
+    width: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.evento:hover {
+    transform: scale(1.05);
+}
+
+/* IMAGEM */
+.evento img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* TEXTO */
+.evento h2 {
+    margin: 10px;
+    color: #00d9ff;
+}
+
+.evento p {
+    margin: 10px;
+}
+
+/* BOTÃO */
+.evento button {
+    margin: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #00d9ff;
+    cursor: pointer;
+}
+
+/* MODAL (POPUP) */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal-conteudo {
+    background: #1f2937;
+    margin: 10% auto;
+    padding: 20px;
+    width: 60%;
+    border-radius: 10px;
+}
+
+.fechar {
+    float: right;
+    cursor: pointer;
+    color: red;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topo">
+    <h1>🌌 ASTRA</h1>
+    <p>Blog de eventos astronômicos</p>
+</div>
+
+<div class="pesquisa">
+    <input type="text" id="buscar" placeholder="Pesquisar evento..." onkeyup="filtrar()">
+</div>
+
+<div class="container" id="lista">
+
+    <!-- EVENTO 1 -->
+    <div class="evento">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564">
+        <h2>Líridas</h2>
+        <p>22 de abril</p>
+        <button onclick="abrir('liridas')">Ver mais</button>
+    </div>
+
+    <!-- EVENTO 2 -->
+    <div class="evento">
+        <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3">
+        <h2>Eclipse Lunar</h2>
+        <p>14 de março</p>
+        <button onclick="abrir('eclipse')">Ver mais</button>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fechar()">X</span>
+        <h2 id="titulo"></h2>
+        <p id="texto"></p>
+    </div>
+</div>
+
+<script>
+// ABRIR MODAL
+function abrir(tipo) {
+    let titulo = document.getElementById("titulo");
+    let texto = document.getElementById("texto");
+
+    if(tipo === "liridas") {
+        titulo.innerText = "Chuva de Meteoros Líridas";
+        texto.innerText = "Acontece quando a Terra passa por detritos de cometa, gerando meteoros visíveis no céu.";
+    }
+
+    if(tipo === "eclipse") {
+        titulo.innerText = "Eclipse Lunar";
+        texto.innerText = "Ocorre quando a Terra fica entre o Sol e a Lua, criando uma sombra sobre a Lua.";
+    }
+
+    document.getElementById("modal").style.display = "block";
+}
+
+// FECHAR MODAL
+function fechar() {
+    document.getElementById("modal").style.display = "none";
+}
+
+// FILTRO DE PESQUISA
+function filtrar() {
+    let input = document.getElementById("buscar").value.toLowerCase();
+    let eventos = document.querySelectorAll(".evento");
+
+    eventos.forEach(e => {
+        let titulo = e.innerText.toLowerCase();
+        e.style.display = titulo.includes(input) ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

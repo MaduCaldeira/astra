@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Usuários</h2>
+<a href="{% url 'usuarios:create' %}">Criar novo</a>
+<ul>
+  {% for u in usuarios %}
+    <li><a href="{% url 'usuarios:detail' u.cpf %}">{{ u.nome }} ({{ u.cpf }})</a></li>
+  {% empty %}
+    <li>Nenhum usuário cadastrado.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

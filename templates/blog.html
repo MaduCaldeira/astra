@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - ASTRA</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            background: #0b0f1a;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .blog-page {
+            min-height: 100vh;
+            padding: 40px 20px 80px;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(9, 9, 121, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%);
+        }
+
+        .blog-header {
+            max-width: 900px;
+            margin: 0 auto 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .blog-header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, #00d4ff, #090979);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .blog-header a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .blog-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .blog-post {
+            background: linear-gradient(135deg, rgba(17,24,39,0.95), rgba(15,23,42,0.9));
+            border: 1px solid rgba(0, 212, 255, 0.18);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        .blog-post .badge {
+            display: inline-block;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.74rem;
+            margin-bottom: 10px;
+        }
+
+        .blog-post h2 {
+            color: #f8fafc;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .blog-post p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="blog-page">
+        <div class="blog-header">
+            <h1>Blog ASTRA</h1>
+            <a href="{% url 'astra' %}">← Voltar para ASTRA</a>
+        </div>
+
+        <div class="blog-grid">
+            {% for post in posts %}
+                <article class="blog-post">
+                    <div class="badge">{{ post.categoria }}</div>
+                    <h2>{{ post.titulo }}</h2>
+                    <p>{{ post.texto }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

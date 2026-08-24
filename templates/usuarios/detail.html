@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .perfil-page {
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px 80px;
+    }
+
+    .perfil-card {
+        width: min(100%, 900px);
+        background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.9));
+        border: 1px solid rgba(125, 211, 252, 0.2);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(2, 6, 23, 0.38);
+    }
+
+    .perfil-banner {
+        height: 180px;
+        background:
+            linear-gradient(135deg, rgba(14, 165, 233, 0.4), rgba(30, 41, 59, 0.2)),
+            url("{% static 'images/lua-cheia-10190448164475.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        position: relative;
+    }
+
+    .perfil-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #67e8f9, #2563eb);
+        border: 4px solid rgba(15, 23, 42, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.3rem;
+        font-weight: 700;
+        color: #f8fafc;
+        position: absolute;
+        left: 34px;
+        bottom: -42px;
+        box-shadow: 0 14px 25px rgba(14, 165, 233, 0.25);
+    }
+
+    .perfil-body {
+        padding: 62px 32px 32px;
+    }
+
+    .perfil-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+    }
+
+    .perfil-name {
+        margin: 0;
+        color: #f8fafc;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+    }
+
+    .perfil-tag {
+        display: inline-block;
+        margin-top: 8px;
+        color: #7dd3fc;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .perfil-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .perfil-actions a {
+        text-decoration: none;
+        padding: 11px 18px;
+        border-radius: 999px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: 0.2s ease;
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        color: white;
+        box-shadow: 0 12px 25px rgba(14, 165, 233, 0.22);
+    }
+
+    .btn-delete {
+        background: rgba(127, 29, 29, 0.18);
+        border-color: rgba(248, 113, 113, 0.35);
+        color: #fecaca;
+    }
+
+    .perfil-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .info-box {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(125, 211, 252, 0.18);
+        border-radius: 18px;
+        padding: 20px 18px;
+    }
+
+    .info-label {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #7dd3fc;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .info-value {
+        color: #f8fafc;
+        font-size: 1.03rem;
+        line-height: 1.6;
+    }
+</style>
+
+<div class="perfil-page">
+    <div class="perfil-card">
+        <div class="perfil-banner">
+            <div class="perfil-avatar">{{ usuario.nome|first|upper }}</div>
+        </div>
+
+        <div class="perfil-body">
+            <div class="perfil-top">
+                <div>
+                    <h2 class="perfil-name">{{ usuario.nome }}</h2>
+                    <span class="perfil-tag">Usuario ASTRA</span>
+                </div>
+
+                <div class="perfil-actions">
+                    <a href="{% url 'usuarios:update' usuario.cpf %}" class="btn-edit">Editar perfil</a>
+                    <a href="{% url 'usuarios:delete' usuario.cpf %}" class="btn-delete">Deletar conta</a>
+                </div>
+            </div>
+
+            <div class="perfil-grid">
+                <div class="info-box">
+                    <span class="info-label">CPF</span>
+                    <div class="info-value">{{ usuario.cpf }}</div>
+                </div>
+
+                <div class="info-box">
+                    <span class="info-label">E-mail</span>
+                    <div class="info-value">{{ usuario.email|default:'Não informado' }}</div>
+                </div>
+
+                <div class="info-box">
+                    <span class="info-label">Telefone</span>
+                    <div class="info-value">{{ usuario.telefone|default:'Não informado' }}</div>
+                </div>
+
+                <div class="info-box">
+                    <span class="info-label">Data de nascimento</span>
+                    <div class="info-value">{{ usuario.data_nascimento|default:'Não informada' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

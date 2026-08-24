@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRA - Página Principal</title>
+
+    {% load static %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #020617;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(20, 60, 110, 0.32) 0%, transparent 30%),
+                radial-gradient(ellipse at 80% 15%, rgba(15, 95, 170, 0.22) 0%, transparent 35%),
+                url("{% static 'images/o-que-torna-uma-galaxia-habitavel-novo-estudo-argumenta-como-a-dinamica-das-estrelas-impacta-a-habitabilidade-1757787279338_512.webp' %}");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-blend-mode: overlay, overlay, normal;
+            color: #e2e8f0;
+        }
+
+        /* TOPO */
+        .topo {
+            height: 300px;
+            background-image: url("{% static 'images/lua-cheia-10190448164475.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .topo::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .topo h1 {
+            font-size: 60px;
+            margin: 10px 10px 0;
+            z-index: 1;
+            background: linear-gradient(90deg, #00d4ff, #090979);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .earth-3d-wrapper {
+            width: min(100%, 560px);
+            margin: 18px auto 24px;
+            padding: 16px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(7, 12, 24, 0.75), rgba(15, 23, 42, 0.45));
+            border: 1px solid rgba(0, 212, 255, 0.16);
+            box-shadow: 0 18px 45px rgba(2, 6, 23, 0.32);
+            backdrop-filter: blur(8px);
+        }
+
+        .earth-3d-canvas {
+            width: 100%;
+            height: min(56vh, 420px);
+            min-height: 290px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: grab;
+            touch-action: none;
+            background: radial-gradient(circle at top, rgba(8, 15, 35, 0.9), rgba(2, 6, 23, 0.95));
+        }
+
+        .earth-3d-canvas:active {
+            cursor: grabbing;
+        }
+
+        .hero-images-horizontal {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 18px 0;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .hero-images-horizontal::-webkit-scrollbar,
+        .blog-grid::-webkit-scrollbar,
+        #listaEventos::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .hero-images-horizontal::-webkit-scrollbar-thumb,
+        .blog-grid::-webkit-scrollbar-thumb,
+        #listaEventos::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.32);
+            border-radius: 999px;
+        }
+
+        .hero-image-card {
+            flex: 0 0 260px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(0, 212, 255, 0.18);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            background: #020617;
+        }
+
+        .hero-image-card span {
+            display: block;
+            padding: 12px 14px;
+            color: #f8fafc;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .cards {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            margin-top: 20px;
+            padding-bottom: 10px;
+        }
+
+        .cards::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .cards::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.35);
+            border-radius: 999px;
+        }
+
+        .event-card {
+            flex: 0 0 240px;
+        }
+
+        .blog-card {
+            flex: 0 0 280px;
+        }
+
+        /* User Info */
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 12px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2;
+        }
+
+        .user-info span {
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .user-info .btn-logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .user-info .btn-logout:hover {
+            opacity: 0.8;
+        }
+
+        .menu {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .menu button,
+        .menu .btn-menu {
+            padding: 10px 18px;
+            border: 1.5px solid rgba(0, 212, 255, 0.25);
+            cursor: pointer;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.7);
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            backdrop-filter: blur(4px);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        .menu button:hover,
+        .menu .btn-menu:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .menu input {
+            padding: 10px 14px;
+            border: 1.5px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.7);
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .menu input:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+        }
+
+        .menu form {
+            display: flex;
+            gap: 6px;
+        }
+
+        .menu a {
+            text-decoration: none;
+        }
+
+        /* EVENTOS */
+        .eventos {
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            background-image:
+                linear-gradient(180deg, rgba(3, 15, 38, 0.96), rgba(4, 11, 29, 0.97)),
+                url("{% static 'images/grande-conjuncao-jupiter-e-saturno-gerativo-ai_881377-3096.avif' %}");
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(96, 165, 250, 0.14);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+        }
+
+        .eventos::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 22% 18%, rgba(147, 197, 253, 0.10), transparent 14%),
+                        radial-gradient(circle at 76% 16%, rgba(148, 163, 184, 0.08), transparent 10%),
+                        linear-gradient(180deg, rgba(3, 15, 38, 0.3), rgba(4, 11, 29, 0.55));
+            pointer-events: none;
+        }
+
+        .eventos h2 {
+            position: relative;
+            color: #e2e8f0;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 28px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            letter-spacing: 1px;
+            text-shadow: 0 12px 24px rgba(3, 10, 25, 0.5);
+        }
+
+        #planeta-container {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            margin: 0 auto 40px auto;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .event-hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin: 0 auto 28px;
+            max-width: 1100px;
+        }
+
+        .event-hero-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-hero-card img {
+            width: 100%;
+            height: auto;
+            max-height: 240px;
+            object-fit: contain;
+            display: block;
+            background: #020617;
+        }
+
+        .event-hero-card span {
+            display: block;
+            padding: 12px 14px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        #listaEventos {
+            display: none;
+            display: flex;
+            justify-content: flex-start;
+            gap: 18px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            margin-top: 20px;
+            padding-bottom: 10px;
+            scroll-behavior: smooth;
+        }
+
+        #listaEventos::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        #listaEventos::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.35);
+            border-radius: 999px;
+        }
+
+        .event-card,
+        .blog-card {
+            background: linear-gradient(135deg, rgba(17,24,39,0.95), rgba(15,23,42,0.9));
+            padding: 16px;
+            width: 210px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 212, 255, 0.06);
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid rgba(0, 212, 255, 0.14);
+        }
+
+        .event-card:hover,
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 212, 255, 0.15);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #020617;
+        }
+
+        .event-card p {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            margin: 3px 0;
+        }
+
+        .event-card p:first-of-type {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .blog-section {
+            display: none;
+            margin-top: 24px;
+            padding: 20px 0 0;
+        }
+
+        .blog-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            color: #94a3b8;
+            flex-wrap: wrap;
+        }
+
+        .blog-grid {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            flex-wrap: nowrap;
+        }
+
+        .blog-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .blog-grid::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.35);
+            border-radius: 999px;
+        }
+
+        .blog-badge {
+            display: inline-block;
+            color: #00d4ff;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+
+        .blog-card h3 {
+            color: #f8fafc;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .blog-card p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .blog-card a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .blog-card a:hover {
+            text-decoration: underline;
+        }
+
+        .historico-section {
+            display: none;
+            margin-top: 24px;
+            padding: 30px 20px 10px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .historico-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .historico-header h3 {
+            color: #f8fafc;
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .historico-header p {
+            color: #94a3b8;
+            max-width: 520px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .historico-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .historico-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .historico-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            background: #020617;
+        }
+
+        .historico-content {
+            padding: 18px 18px 20px;
+        }
+
+        .historico-content .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #67e8f9;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .historico-content h4 {
+            color: #f8fafc;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .historico-content p {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .historico-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #7dd3fc;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #080b14;
+            color: #475569;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.06);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOPO -->
+    <header class="topo">
+        <!-- User Info com Logout -->
+        <div class="user-info">
+            <span>👤 {{ usuario }}</span>
+            <a href="{% url 'usuarios:update' cpf %}" class="btn-primary">Editar meus dados</a>
+            <a href="{% url 'logout' %}" class="btn-logout">Sair</a>
+        </div>
+
+        <h1>ASTRA</h1>
+
+        <div class="menu">
+            <a href="{% url 'astra' %}" class="btn-menu">
+                <img class="menu-icon" src="{% static 'images/grande-conjuncao-jupiter-e-saturno-gerativo-ai_881377-3096.avif' %}" alt="Ícone de eventos">
+                Eventos
+            </a>
+            <a href="{% url 'blog' %}" class="btn-menu">
+                <img class="menu-icon" src="{% static 'images/lua-cheia-10190448164475.jpg' %}" alt="Ícone do blog">
+                Blog
+            </a>
+            <a href="{% url 'historico' %}" class="btn-menu">
+                <img class="menu-icon" src="{% static 'images/o-que-torna-uma-galaxia-habitavel-novo-estudo-argumenta-como-a-dinamica-das-estrelas-impacta-a-habitabilidade-1757787279338_512.webp' %}" alt="Ícone de histórico">
+                Histórico
+            </a>
+            <form onsubmit="return false;">
+                <input type="text" id="pesquisa" placeholder="Pesquisar...">
+                <button type="submit">Pesquisar</button>
+            </form>
+        </div>
+    </header>
+
+    <!-- EVENTOS -->
+    <section class="eventos">
+        <h2>Olhe para o céu. O universo está acontecendo agora</h2>
+
+        <div class="hero-images-horizontal">
+            <div class="hero-image-card">
+                <img src="{% static 'images/o-que-torna-uma-galaxia-habitavel-novo-estudo-argumenta-como-a-dinamica-das-estrelas-impacta-a-habitabilidade-1757787279338_512.webp' %}" alt="Galáxia habitável">
+                <span>Galáxia habitável</span>
+            </div>
+            <div class="hero-image-card">
+                <img src="{% static 'images/lua-cheia-10190448164475.jpg' %}" alt="Lua cheia brilhando no céu">
+                <span>Lua cheia</span>
+            </div>
+            <div class="hero-image-card">
+                <img src="{% static 'images/grande-conjuncao-jupiter-e-saturno-gerativo-ai_881377-3096.avif' %}" alt="Conjunção de Júpiter e Saturno">
+                <span>Conjunção planetária</span>
+            </div>
+            <div class="hero-image-card">
+                <img src="{% static 'images/Lunar_eclipse_27_July_2018_pillars.jpeg' %}" alt="Eclipse lunar com pilares de luz">
+                <span>Eclipse lunar</span>
+            </div>
+        </div>
+
+        <div class="earth-3d-wrapper">
+            <div id="earth-3d" class="earth-3d-canvas"></div>
+        </div>
+
+        <div class="cards" id="listaEventos">
+            <div class="event-card">
+                <img src="{% static 'images/chuva de meteoros.jpg' %}" alt="Chuva de meteoros">
+                <p>Chuva de meteoros</p>
+                <p>22 de abril</p>
+            </div>
+
+            <div class="event-card">
+                <img src="{% static 'images/lua-cheia-10190448164475.jpg' %}" alt="Lua cheia">
+                <p>Lua cheia</p>
+                <p>25 de abril</p>
+            </div>
+
+            <div class="event-card">
+                <img src="{% static 'images/Lunar_eclipse_27_July_2018_pillars.jpeg' %}" alt="Eclipse lunar">
+                <p>Eclipse lunar</p>
+                <p>30 de abril</p>
+            </div>
+
+            <div class="event-card">
+                <img src="{% static 'images/eclipese solar.jpg' %}" alt="Eclipse solar">
+                <p>Eclipse solar</p>
+                <p>05 de maio</p>
+            </div>
+
+            <div class="event-card">
+                <img src="{% static 'images/o-que-torna-uma-galaxia-habitavel-novo-estudo-argumenta-como-a-dinamica-das-estrelas-impacta-a-habitabilidade-1757787279338_512.webp' %}" alt="Galáxia habitável">
+                <p>Trânsito de Vênus</p>
+                <p>08 de junho</p>
+            </div>
+
+            <div class="event-card">
+                <img src="{% static 'images/grande-conjuncao-jupiter-e-saturno-gerativo-ai_881377-3096.avif' %}" alt="Conjunção de Júpiter e Saturno">
+                <p>Conjunção de Júpiter</p>
+                <p>14 de julho</p>
+            </div>
+        </div>
+
+        <div class="blog-section" id="blogSection">
+            <div class="blog-header">
+                <h3>Conteúdos do blog</h3>
+                <p>Explore curiosidades e guias do universo antes de ir para a página completa.</p>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <img src="{% static 'images/o-que-torna-uma-galaxia-habitavel-novo-estudo-argumenta-como-a-dinamica-das-estrelas-impacta-a-habitabilidade-1757787279338_512.webp' %}" alt="Observação do céu">
+                    <div class="blog-badge">Guia do céu</div>
+                    <h3>Veja a Terra a partir do espaço</h3>
+                    <p>Descubra como capturar a beleza do nosso planeta e suas nuvens a partir de uma perspectiva astronômica.</p>
+                    <a href="{% url 'blog' %}">Ler artigo</a>
+                </article>
+
+                <article class="blog-card">
+                    <img src="{% static 'images/lua-cheia-10190448164475.jpg' %}" alt="Lua cheia">
+                    <div class="blog-badge">Curiosidades</div>
+                    <h3>Por que a Lua parece mudar de cor?</h3>
+                    <p>Entenda os fenômenos atmosféricos que fazem a lua parecer mais avermelhada em certas noites.</p>
+                    <a href="{% url 'blog' %}">Ler artigo</a>
+                </article>
+
+                <article class="blog-card">
+                    <img src="{% static 'images/Lunar_eclipse_27_July_2018_pillars.jpeg' %}" alt="Campo de estrelas">
+                    <div class="blog-badge">Observação</div>
+                    <h3>3 dicas para começar a observar o céu</h3>
+                    <p>Uma introdução prática para quem quer descobrir as constelações e planetas sem complicação.</p>
+                    <a href="{% url 'blog' %}">Ler artigo</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="historico-section" id="historicoSection">
+            <div class="historico-header">
+                <h3>Histórico de observações</h3>
+                <p>Consulte os eventos mais relevantes registrados e compare os momentos marcantes do céu ao longo do tempo.</p>
+            </div>
+            <div class="historico-grid">
+                <article class="historico-card">
+                    <img src="{% static 'images/eclipese solar.jpg' %}" alt="Eclipse solar registrado">
+                    <div class="historico-content">
+                        <span class="tag">Eclipse</span>
+                        <h4>Eclipse solar de 2024</h4>
+                        <p>Registro do trajeto da sombra lunar em uma noite de céu limpo com boa visibilidade da faixa de totalidade.</p>
+                        <div class="historico-meta">
+                            <span>12 de ago.</span>
+                            <span>89% visível</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="historico-card">
+                    <img src="{% static 'images/chuva de meteoros.jpg' %}" alt="Chuva de meteoros registrada">
+                    <div class="historico-content">
+                        <span class="tag">Meteoros</span>
+                        <h4>Chuva de meteoros de agosto</h4>
+                        <p>Observação da passagem dos meteoros com pico máximo e melhor visibilidade no hemisfério sul durante a madrugada.</p>
+                        <div class="historico-meta">
+                            <span>10 de ago.</span>
+                            <span>142 registros</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="historico-card">
+                    <img src="{% static 'images/Lunar_eclipse_27_July_2018_pillars.jpeg' %}" alt="Eclipse lunar registrado">
+                    <div class="historico-content">
+                        <span class="tag">Lua</span>
+                        <h4>Eclipse lunar do mês anterior</h4>
+                        <p>Comparativo de tonalidade e duração da penumbra, usado para estudar a dinâmica da transição entre sombra e brilho.</p>
+                        <div class="historico-meta">
+                            <span>28 de jul.</span>
+                            <span>63 observações</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        @todos os direitos reservados a Maria Vitória, Maria Eduarda
+    </footer>
+
+    <script>
+        const input = document.getElementById("pesquisa");
+        const lista = document.getElementById("listaEventos");
+        const blog = document.getElementById("blogSection");
+        const historico = document.getElementById("historicoSection");
+        const cards = document.querySelectorAll(".event-card");
+
+        function mostrarEventos() {
+            lista.style.display = "flex";
+            blog.style.display = "none";
+            historico.style.display = "none";
+        }
+
+        function mostrarBlog() {
+            lista.style.display = "none";
+            blog.style.display = "block";
+            historico.style.display = "none";
+        }
+
+        function mostrarHistorico() {
+            lista.style.display = "none";
+            blog.style.display = "none";
+            historico.style.display = "block";
+        }
+
+        input.addEventListener("keyup", function () {
+            let texto = input.value.toLowerCase();
+
+            lista.style.display = "flex";
+            blog.style.display = "none";
+            historico.style.display = "none";
+
+            cards.forEach(card => {
+                let conteudo = card.innerText.toLowerCase();
+
+                if (conteudo.includes(texto)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+    <script>
+        const earthContainer = document.getElementById("earth-3d");
+
+        if (earthContainer) {
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.Fog(0x020617, 3, 10);
+
+            const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+            camera.position.set(0, 0, 5.2);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(earthContainer.clientWidth, earthContainer.clientHeight);
+            earthContainer.appendChild(renderer.domElement);
+
+            const group = new THREE.Group();
+            scene.add(group);
+
+            const ambient = new THREE.AmbientLight(0x5577aa, 1.1);
+            scene.add(ambient);
+
+            const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+            keyLight.position.set(4, 3, 5);
+            scene.add(keyLight);
+
+            const fillLight = new THREE.DirectionalLight(0x66ccff, 0.45);
+            fillLight.position.set(-3, -1, 2);
+            scene.add(fillLight);
+
+            const pointLight = new THREE.PointLight(0xffd39b, 8, 12);
+            pointLight.position.set(0, 1.4, 3);
+            scene.add(pointLight);
+
+            const textureLoader = new THREE.TextureLoader();
+            const earthTexture = textureLoader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
+            const earthNormal = textureLoader.load('https://threejs.org/examples/textures/planets/earth_normalmap_8192.jpg');
+            const earthClouds = textureLoader.load('https://threejs.org/examples/textures/planets/earth_clouds_1024.png');
+
+            const planetGeometry = new THREE.SphereGeometry(1.35, 64, 64);
+            const planetMaterial = new THREE.MeshPhysicalMaterial({
+                map: earthTexture,
+                normalMap: earthNormal,
+                metalness: 0.1,
+                roughness: 0.8,
+                clearcoat: 0.2,
+                clearcoatRoughness: 0.1,
+                reflectivity: 0.4,
+                envMapIntensity: 0.9,
+            });
+            const planet = new THREE.Mesh(planetGeometry, planetMaterial);
+            group.add(planet);
+
+            const cloudGeometry = new THREE.SphereGeometry(1.37, 64, 64);
+            const cloudMaterial = new THREE.MeshPhongMaterial({
+                map: earthClouds,
+                transparent: true,
+                opacity: 0.55,
+                depthWrite: false,
+            });
+            const clouds = new THREE.Mesh(cloudGeometry, cloudMaterial);
+            group.add(clouds);
+
+            const targetRotation = { x: 0.12, y: 0.35 };
+            let isDragging = false;
+            let pointerStart = { x: 0, y: 0 };
+
+            const onPointerDown = (event) => {
+                isDragging = true;
+                pointerStart.x = event.clientX;
+                pointerStart.y = event.clientY;
+                earthContainer.style.cursor = "grabbing";
+            };
+
+            const onPointerMove = (event) => {
+                if (!isDragging) return;
+                const deltaX = event.clientX - pointerStart.x;
+                const deltaY = event.clientY - pointerStart.y;
+                targetRotation.y += deltaX * 0.008;
+                targetRotation.x += deltaY * 0.008;
+                pointerStart.x = event.clientX;
+                pointerStart.y = event.clientY;
+            };
+
+            const stopDragging = () => {
+                isDragging = false;
+                earthContainer.style.cursor = "grab";
+            };
+
+            earthContainer.addEventListener("pointerdown", onPointerDown);
+            window.addEventListener("pointermove", onPointerMove);
+            window.addEventListener("pointerup", stopDragging);
+            window.addEventListener("pointercancel", stopDragging);
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                if (!isDragging) {
+                    targetRotation.y += 0.003;
+                }
+
+                group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, targetRotation.y, 0.09);
+                group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, targetRotation.x, 0.09);
+
+                renderer.render(scene, camera);
+            };
+
+            const resize = () => {
+                const width = earthContainer.clientWidth;
+                const height = earthContainer.clientHeight;
+                renderer.setSize(width, height);
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+            };
+
+            window.addEventListener("resize", resize);
+            resize();
+            animate();
+        }
+    </script>
+
+</body>
+
+</html>
